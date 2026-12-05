@@ -1,0 +1,343 @@
+:root {
+  --bg: #f1f5f9;
+  --panel: #ffffff;
+  --border: #e2e8f0;
+  --ink: #0f172a;
+  --muted: #64748b;
+  --accent: #2563eb;
+  --danger: #dc2626;
+  --warn: #d97706;
+  --ok: #16a34a;
+  --radius: 10px;
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 340px;
+  grid-template-rows: 56px minmax(0, 1fr);
+  grid-template-areas:
+    'topbar topbar topbar'
+    'rail canvas panel';
+  height: 100vh;
+  gap: 0;
+}
+
+.topbar {
+  grid-area: topbar;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px;
+  background: #0f172a;
+  color: #f8fafc;
+}
+.topbar h1 {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 600;
+}
+.topbar .spacer {
+  flex: 1;
+}
+
+.rail {
+  grid-area: rail;
+  background: #1e293b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+}
+.rail button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #cbd5e1;
+  cursor: pointer;
+  font-size: 18px;
+}
+.rail button:hover {
+  background: #334155;
+  color: #fff;
+}
+
+.canvas-area {
+  grid-area: canvas;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  min-height: 0;
+}
+.viewport {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+.viewport-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  font-weight: 600;
+}
+.viewport-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: 600;
+}
+.scale-tag {
+  font-size: 11px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.panel {
+  grid-area: panel;
+  background: var(--panel);
+  border-left: 1px solid var(--border);
+  overflow-y: auto;
+  padding: 0;
+}
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--panel);
+  z-index: 2;
+}
+.tabs button {
+  flex: 1 1 auto;
+  border: none;
+  background: none;
+  padding: 12px 6px;
+  font-size: 12px;
+  cursor: pointer;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.tabs button.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+  font-weight: 600;
+}
+.tab-body {
+  padding: 14px;
+}
+.field {
+  margin-bottom: 12px;
+}
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.field input,
+.field select {
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 13px;
+}
+.row2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.section-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 16px 0 8px;
+}
+.btn {
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn.primary {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+.btn:hover {
+  filter: brightness(0.97);
+}
+table.levels {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+table.levels th,
+table.levels th,
+table.levels td {
+  border: 1px solid var(--border);
+  padding: 5px 6px;
+  text-align: center;
+}
+table.levels tr.conflict {
+  background: #fef2f2;
+}
+.conflict-item {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+  border-radius: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.conflict-item.blocker {
+  border-color: #fca5a5;
+}
+.conflict-item .sev {
+  font-weight: 700;
+  color: var(--danger);
+}
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+.swatch {
+  display: inline-block;
+  width: 34px;
+  height: 0;
+  border-top-width: 2px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.legend-row {
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+.issues {
+  font-size: 12px;
+  color: var(--danger);
+  background: #fef2f2;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-top: 8px;
+}
+.issues.ok {
+  color: var(--ok);
+  background: #f0fdf4;
+}
+
+/* —— 打印：A3 横版，仅打印图纸骨架 —— */
+.print-sheet {
+  display: none;
+}
+@media print {
+  @page {
+    size: A3 landscape;
+    margin: 0;
+  }
+  body * {
+    visibility: hidden;
+  }
+  .print-sheet,
+  .print-sheet * {
+    visibility: visible;
+  }
+  .print-sheet {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 420mm;
+    height: 297mm;
+    padding: 10mm;
+    background: #fff;
+    color: #000;
+  }
+  .print-frame {
+    width: 100%;
+    height: 100%;
+    border: 1.5px solid #000;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 4mm;
+    gap: 3mm;
+  }
+  .print-views {
+    display: grid;
+    grid-template-columns: 60% 40%;
+    gap: 4mm;
+    min-height: 0;
+  }
+  .print-view {
+    border: 1px solid #000;
+    display: flex;
+    flex-direction: column;
+  }
+  .print-view h3 {
+    margin: 0;
+    padding: 2mm;
+    font-size: 4mm;
+    border-bottom: 1px solid #000;
+  }
+  .print-view .svg-wrap {
+    flex: 1;
+    padding: 2mm;
+  }
+  .print-view svg {
+    width: 100%;
+    height: 100%;
+  }
+  .title-block {
+    border: 1px solid #000;
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 3mm;
+  }
+  .title-block td {
+    border: 1px solid #000;
+    padding: 1.5mm 2mm;
+  }
+  .print-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4mm;
+    font-size: 3mm;
+  }
+}

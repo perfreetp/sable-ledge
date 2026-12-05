@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "units": "mm",
+  "room": { "width": 4000, "depth": 3500 },
+  "equipments": [
+    {
+      "id": "squat-rack-01",
+      "kind": "squatRack",
+      "manufacturer": "示例厂商（演示数据）",
+      "model": "SR-72 商用深蹲架",
+      "tube": { "outer": 75, "wall": 3, "section": "square" },
+      "holes": {
+        "spacing": 50,
+        "diameter": 16,
+        "firstHoleHeight": 450,
+        "columnHeight": 2200
+      },
+      "levels": [
+        {
+          "id": "lv-1",
+          "index": 1,
+          "holeIndex": 5,
+          "hookHeight": 700,
+          "loadCapacity": 300,
+          "lineStyle": "dotted",
+          "applicableHeightBand": { "from": 1550, "to": 1620 }
+        },
+        {
+          "id": "lv-2",
+          "index": 2,
+          "holeIndex": 8,
+          "hookHeight": 850,
+          "loadCapacity": 300,
+          "lineStyle": "dotted",
+          "applicableHeightBand": { "from": 1600, "to": 1670 }
+        },
+        {
+          "id": "lv-3",
+          "index": 3,
+          "holeIndex": 11,
+          "hookHeight": 1000,
+          "loadCapacity": 300,
+          "lineStyle": "solid",
+          "applicableHeightBand": { "from": 1650, "to": 1720 }
+        },
+        {
+          "id": "lv-4",
+          "index": 4,
+          "holeIndex": 14,
+          "hookHeight": 1150,
+          "loadCapacity": 300,
+          "lineStyle": "dashed",
+          "applicableHeightBand": { "from": 1700, "to": 1780 }
+        },
+        {
+          "id": "lv-5",
+          "index": 5,
+          "holeIndex": 17,
+          "hookHeight": 1300,
+          "loadCapacity": 300,
+          "lineStyle": "dashDot",
+          "applicableHeightBand": { "from": 1750, "to": 1830 }
+        },
+        {
+          "id": "lv-6",
+          "index": 6,
+          "holeIndex": 20,
+          "hookHeight": 1450,
+          "loadCapacity": 300,
+          "lineStyle": "dashed",
+          "applicableHeightBand": { "from": 1800, "to": 1870 }
+        },
+        {
+          "id": "lv-7",
+          "index": 7,
+          "holeIndex": 23,
+          "hookHeight": 1600,
+          "loadCapacity": 300,
+          "lineStyle": "solid",
+          "applicableHeightBand": { "from": 1850, "to": 1920 }
+        },
+        {
+          "id": "lv-8",
+          "index": 8,
+          "holeIndex": 26,
+          "hookHeight": 1750,
+          "loadCapacity": 280,
+          "lineStyle": "dotted",
+          "applicableHeightBand": { "from": 1900, "to": 1980 }
+        }
+      ],
+      "footprint": {
+        "width": 1200,
+        "depth": 1400,
+        "safetyZone": { "front": 600, "rear": 400, "left": 300, "right": 300 }
+      },
+      "baseHeight": 75,
+      "origin": { "x": 1200, "y": 1000 },
+      "rotationDeg": 0
+    }
+  ]
+}
