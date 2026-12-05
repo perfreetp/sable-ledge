@@ -1,0 +1,29 @@
+{
+  "name": "river-habitat-suitability",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "河湖生境适宜性分级着色与沉水植物斑块叠加校核系统 (SolidJS + PixiJS + pixi-viewport)",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "selftest": "esbuild scripts/selftest.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/selftest.mjs && node node_modules/.cache/selftest.mjs",
+    "gen:sample": "esbuild scripts/gen-sample-geojson.ts --bundle --platform=node --format=esm --outfile=node_modules/.cache/gen-sample.mjs && node node_modules/.cache/gen-sample.mjs",
+    "verify:shot": "node scripts/shot.mjs",
+    "verify:interact": "node scripts/interact.mjs",
+    "verify:import": "node scripts/import-test.mjs",
+    "verify:ui": "node scripts/ui-smoke.mjs"
+  },
+  "dependencies": {
+    "pixi-viewport": "5.0.2",
+    "pixi.js": "7.4.3",
+    "solid-js": "^1.9.10"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.5",
+    "typescript": "^5.7.3",
+    "vite": "5.4.21",
+    "vite-plugin-solid": "2.11.17"
+  }
+}

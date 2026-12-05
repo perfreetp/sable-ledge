@@ -1,0 +1,22 @@
+{
+  "type": "FeatureCollection",
+  "name": "自定义导入测试斑块",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "name": "自定义块A", "species": "测试苦草" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[470, 120], [560, 112], [585, 150], [540, 178], [478, 165], [470, 120]]]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "name": "自定义块B", "species": "测试黑藻" },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[[880, 108], [970, 118], [985, 160], [920, 176], [872, 150], [880, 108]]]
+      }
+    }
+  ]
+}
