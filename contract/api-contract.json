@@ -1,0 +1,394 @@
+{
+  "meta": {
+    "name": "油茶合作社采收批次与榨油结算系统 API 契约",
+    "version": "1.0.0",
+    "codegen": "scripts/generate-types.mjs",
+    "description": "前端请求与返回类型由本契约自动生成；运行时由 src/api/mock 下的本地 Mock 服务按同一契约路由并持久化到 localStorage。",
+    "storageKey": "ycoop.db.v1"
+  },
+  "enums": {
+    "Role": ["collector", "mill", "chairman"],
+    "BatchStatus": ["pending", "pressing", "settled"],
+    "OilGrade": ["一级", "二级", "三级"]
+  },
+  "labels": {
+    "Role": { "collector": "收果员", "mill": "榨油坊记账员", "chairman": "理事长" },
+    "BatchStatus": { "pending": "待领果", "pressing": "榨油中", "settled": "已结算" },
+    "OilGrade": { "一级": "一级", "二级": "二级", "三级": "三级" }
+  },
+  "constants": {
+    "oilYieldMin": 0.04,
+    "oilYieldMax": 0.15,
+    "accessTokenTtlMs": 600000,
+    "refreshTokenTtlMs": 604800000
+  },
+  "types": {
+    "Empty": { "_empty": true },
+    "User": {
+      "id": "string",
+      "username": "string",
+      "name": "string",
+      "role": "Role",
+      "roleLabel": "string"
+    },
+    "AuthTokens": {
+      "accessToken": "string",
+      "refreshToken": "string",
+      "expiresIn": "number"
+    },
+    "LoginRequest": {
+      "username": "string",
+      "password": "string"
+    },
+    "LoginResponse": {
+      "tokens": "AuthTokens",
+      "user": "User"
+    },
+    "RefreshRequest": {
+      "refreshToken": "string"
+    },
+    "RefreshResponse": {
+      "tokens": "AuthTokens",
+      "user": "User"
+    },
+    "PickupRecord": {
+      "id": "string",
+      "quantity": "number",
+      "operatorName": "string",
+      "at": "string",
+      "note": "string?"
+    },
+    "PressingRecord": {
+      "oilOutput": "number",
+      "yieldRate": "number",
+      "grade": "OilGrade",
+      "review": "boolean",
+      "operatorName": "string",
+      "at": "string",
+      "note": "string?"
+    },
+    "Batch": {
+      "id": "string",
+      "code": "string",
+      "plotName": "string",
+      "variety": "string",
+      "harvestDate": "string",
+      "fruitWeight": "number",
+      "pickedWeight": "number",
+      "remainingWeight": "number",
+      "status": "BatchStatus",
+      "collectorId": "string",
+      "collectorName": "string",
+      "note": "string?",
+      "pickups": "PickupRecord[]",
+      "pressing": "PressingRecord|null",
+      "settlementId": "string?",
+      "createdAt": "string",
+      "updatedAt": "string"
+    },
+    "BatchListQuery": {
+      "status": "BatchStatus?",
+      "keyword": "string?",
+      "plotName": "string?",
+      "page": "number?",
+      "pageSize": "number?"
+    },
+    "BatchListResponse": {
+      "list": "Batch[]",
+      "total": "number",
+      "page": "number",
+      "pageSize": "number"
+    },
+    "BatchCreateRequest": {
+      "plotName": "string",
+      "variety": "string",
+      "harvestDate": "string",
+      "fruitWeight": "number",
+      "note": "string?"
+    },
+    "BatchUpdateRequest": {
+      "plotName": "string?",
+      "variety": "string?",
+      "harvestDate": "string?",
+      "fruitWeight": "number?",
+      "note": "string?"
+    },
+    "PickupCreateRequest": {
+      "quantity": "number",
+      "note": "string?"
+    },
+    "PickupErrorDetails": {
+      "remaining": "number",
+      "fruitWeight": "number",
+      "pickedWeight": "number",
+      "requested": "number"
+    },
+    "PressingCreateRequest": {
+      "oilOutput": "number",
+      "grade": "OilGrade",
+      "note": "string?"
+    },
+    "GradePrice": {
+      "grade": "OilGrade",
+      "unitPrice": "number"
+    },
+    "GradePriceResponse": {
+      "prices": "GradePrice[]"
+    },
+    "GradePriceUpdateRequest": {
+      "prices": "GradePrice[]"
+    },
+    "Settlement": {
+      "id": "string",
+      "code": "string",
+      "batchId": "string",
+      "batchCode": "string",
+      "plotName": "string",
+      "variety": "string",
+      "collectorName": "string",
+      "harvestDate": "string",
+      "fruitWeight": "number",
+      "pickedWeight": "number",
+      "oilOutput": "number",
+      "yieldRate": "number",
+      "grade": "OilGrade",
+      "review": "boolean",
+      "unitPrice": "number",
+      "amount": "number",
+      "chairmanName": "string",
+      "settledAt": "string",
+      "note": "string?"
+    },
+    "SettlementListQuery": {
+      "keyword": "string?",
+      "grade": "OilGrade?",
+      "page": "number?",
+      "pageSize": "number?"
+    },
+    "SettlementListResponse": {
+      "list": "Settlement[]",
+      "total": "number",
+      "page": "number",
+      "pageSize": "number"
+    },
+    "SettlementCreateRequest": {
+      "batchId": "string",
+      "unitPrice": "number?"
+    },
+    "MockSettingsResponse": {
+      "refreshDelayMs": "number"
+    },
+    "MockSettingsUpdateRequest": {
+      "refreshDelayMs": "number"
+    },
+    "ResetResponse": {
+      "ok": "boolean",
+      "batches": "number",
+      "settlements": "number",
+      "users": "number"
+    },
+    "StatsResponse": {
+      "batchTotal": "number",
+      "pendingCount": "number",
+      "pressingCount": "number",
+      "settledCount": "number",
+      "fruitTotal": "number",
+      "pickedTotal": "number",
+      "oilTotal": "number",
+      "amountTotal": "number"
+    }
+  },
+  "endpoints": [
+    {
+      "id": "auth.login",
+      "name": "账号登录",
+      "group": "auth",
+      "method": "POST",
+      "path": "/auth/login",
+      "request": "LoginRequest",
+      "response": "LoginResponse",
+      "auth": false
+    },
+    {
+      "id": "auth.refresh",
+      "name": "刷新访问令牌",
+      "group": "auth",
+      "method": "POST",
+      "path": "/auth/refresh",
+      "request": "RefreshRequest",
+      "response": "RefreshResponse",
+      "auth": false,
+      "internal": true
+    },
+    {
+      "id": "auth.logout",
+      "name": "退出登录",
+      "group": "auth",
+      "method": "POST",
+      "path": "/auth/logout",
+      "request": "Empty",
+      "response": "Empty",
+      "auth": true
+    },
+    {
+      "id": "gradePrice.list",
+      "name": "等级收购价",
+      "group": "price",
+      "method": "GET",
+      "path": "/grade-prices",
+      "response": "GradePriceResponse",
+      "cacheTtlMs": 30000,
+      "tags": ["price"]
+    },
+    {
+      "id": "gradePrice.update",
+      "name": "调整等级价",
+      "group": "price",
+      "method": "PUT",
+      "path": "/grade-prices",
+      "request": "GradePriceUpdateRequest",
+      "response": "GradePriceResponse",
+      "roles": ["chairman"],
+      "invalidate": ["price"]
+    },
+    {
+      "id": "batch.list",
+      "name": "批次列表",
+      "group": "batch",
+      "method": "GET",
+      "path": "/batches",
+      "query": "BatchListQuery",
+      "response": "BatchListResponse",
+      "cacheTtlMs": 60000,
+      "tags": ["batch"]
+    },
+    {
+      "id": "batch.stats",
+      "name": "批次总览统计",
+      "group": "batch",
+      "method": "GET",
+      "path": "/batches/stats",
+      "response": "StatsResponse",
+      "cacheTtlMs": 30000,
+      "tags": ["batch"]
+    },
+    {
+      "id": "batch.detail",
+      "name": "批次详情",
+      "group": "batch",
+      "method": "GET",
+      "path": "/batches/:id",
+      "pathParams": ["id"],
+      "response": "Batch",
+      "cacheTtlMs": 60000,
+      "tags": ["batch"]
+    },
+    {
+      "id": "batch.create",
+      "name": "登记地块鲜果批次",
+      "group": "batch",
+      "method": "POST",
+      "path": "/batches",
+      "request": "BatchCreateRequest",
+      "response": "Batch",
+      "roles": ["collector"],
+      "invalidate": ["batch"]
+    },
+    {
+      "id": "batch.update",
+      "name": "修改待领批次",
+      "group": "batch",
+      "method": "PATCH",
+      "path": "/batches/:id",
+      "pathParams": ["id"],
+      "request": "BatchUpdateRequest",
+      "response": "Batch",
+      "roles": ["collector"],
+      "invalidate": ["batch"]
+    },
+    {
+      "id": "batch.pickup",
+      "name": "榨油坊按批次领果",
+      "group": "batch",
+      "method": "POST",
+      "path": "/batches/:id/pickups",
+      "pathParams": ["id"],
+      "request": "PickupCreateRequest",
+      "response": "Batch",
+      "roles": ["mill"],
+      "invalidate": ["batch"]
+    },
+    {
+      "id": "batch.pressing",
+      "name": "登记出油率与油品等级",
+      "group": "batch",
+      "method": "POST",
+      "path": "/batches/:id/pressing",
+      "pathParams": ["id"],
+      "request": "PressingCreateRequest",
+      "response": "Batch",
+      "roles": ["mill"],
+      "invalidate": ["batch"]
+    },
+    {
+      "id": "settlement.list",
+      "name": "结算单列表",
+      "group": "settlement",
+      "method": "GET",
+      "path": "/settlements",
+      "query": "SettlementListQuery",
+      "response": "SettlementListResponse",
+      "cacheTtlMs": 60000,
+      "tags": ["settlement"]
+    },
+    {
+      "id": "settlement.detail",
+      "name": "结算单详情",
+      "group": "settlement",
+      "method": "GET",
+      "path": "/settlements/:id",
+      "pathParams": ["id"],
+      "response": "Settlement",
+      "cacheTtlMs": 60000,
+      "tags": ["settlement"]
+    },
+    {
+      "id": "settlement.create",
+      "name": "理事长出具结算单",
+      "group": "settlement",
+      "method": "POST",
+      "path": "/settlements",
+      "request": "SettlementCreateRequest",
+      "response": "Settlement",
+      "roles": ["chairman"],
+      "invalidate": ["settlement", "batch"]
+    },
+    {
+      "id": "mock.settings.get",
+      "name": "读取演练设置",
+      "group": "system",
+      "method": "GET",
+      "path": "/mock/settings",
+      "response": "MockSettingsResponse",
+      "cacheTtlMs": 0,
+      "tags": []
+    },
+    {
+      "id": "mock.settings.update",
+      "name": "更新演练设置",
+      "group": "system",
+      "method": "PUT",
+      "path": "/mock/settings",
+      "request": "MockSettingsUpdateRequest",
+      "response": "MockSettingsResponse"
+    },
+    {
+      "id": "mock.reset",
+      "name": "重置本地演示数据",
+      "group": "system",
+      "method": "POST",
+      "path": "/mock/reset",
+      "response": "ResetResponse"
+    }
+  ]
+}
