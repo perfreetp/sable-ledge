@@ -1,0 +1,15 @@
+{
+  "name": "esports-guild-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "电竞公会赛季活动平台 - 本地模拟接口服务 (Node + SQLite)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

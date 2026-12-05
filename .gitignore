@@ -16,3 +16,11 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 本平台运行时数据库与构建产物
+server/esports.db
+server/esports.db-wal
+server/esports.db-shm
+web/dist/
+web/install.log
+*.log
