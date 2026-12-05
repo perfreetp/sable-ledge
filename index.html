@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='3' y='3' width='34' height='34' rx='9' fill='%230e1830' stroke='%2322d3ee' stroke-width='2'/%3E%3Cg fill='%2322d3ee'%3E%3Ccircle cx='13' cy='14' r='2.4'/%3E%3Ccircle cx='20' cy='14' r='2.4'/%3E%3Ccircle cx='27' cy='14' r='2.4'/%3E%3Ccircle cx='13' cy='21' r='2.4'/%3E%3Ccircle cx='20' cy='21' r='2.4'/%3E%3Ccircle cx='27' cy='21' r='2.4'/%3E%3Ccircle cx='13' cy='28' r='2.4'/%3E%3Ccircle cx='20' cy='28' r='2.4'/%3E%3Ccircle cx='27' cy='28' r='2.4'/%3E%3C/g%3E%3Cpath d='M20 4 L20 9' stroke='%23fbbf24' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<title>相控阵阵列实验室 · Phased Array Lab</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="38" height="38">
+          <defs>
+            <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#22d3ee"/>
+              <stop offset="1" stop-color="#818cf8"/>
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="34" height="34" rx="9" fill="rgba(34,211,238,0.10)" stroke="url(#lg)" stroke-width="1.6"/>
+          <g fill="url(#lg)">
+            <circle cx="13" cy="14" r="2.6"/><circle cx="20" cy="14" r="2.6"/><circle cx="27" cy="14" r="2.6"/>
+            <circle cx="13" cy="21" r="2.6"/><circle cx="20" cy="21" r="2.6"/><circle cx="27" cy="21" r="2.6"/>
+            <circle cx="13" cy="28" r="2.6"/><circle cx="20" cy="28" r="2.6"/><circle cx="27" cy="28" r="2.6"/>
+          </g>
+          <path d="M20 4 L20 9" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <h1>相控阵阵列实验室</h1>
+        <p>PixiJS + pixi-viewport · 波程差相干叠加 · 方向图与布局实时同步</p>
+      </div>
+    </div>
+    <div class="top-stats" id="topStats">
+      <div class="tstat"><span class="tstat-k">阵元 N</span><span class="tstat-v" id="topN">0</span></div>
+      <div class="tstat"><span class="tstat-k">最大间距</span><span class="tstat-v" id="topDmax">—</span></div>
+      <div class="tstat"><span class="tstat-k">超限行</span><span class="tstat-v warn" id="topOver">0</span></div>
+      <div class="tstat"><span class="tstat-k">主瓣指向</span><span class="tstat-v ok" id="topMain">—</span></div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左：Pixi 相控阵面板 -->
+    <section class="card panel-card">
+      <div class="card-toolbar">
+        <div class="tool-group">
+          <button class="icon-btn" id="btnZoomIn" title="放大" aria-label="放大">＋</button>
+          <button class="icon-btn" id="btnZoomOut" title="缩小" aria-label="缩小">－</button>
+          <button class="tool-btn" id="btnFit" title="缩放到完整面板">适应</button>
+          <button class="tool-btn" id="btnResetView" title="复位视图">复位</button>
+          <span class="zoom-readout" id="zoomReadout">100%</span>
+        </div>
+        <div class="tool-group">
+          <label class="switch"><input type="checkbox" id="chkSnap" checked><span class="switch-ui"></span><span>吸附 0.05λ</span></label>
+          <label class="switch"><input type="checkbox" id="chkLabels" checked><span class="switch-ui"></span><span>间距标注</span></label>
+        </div>
+        <span class="coord-readout" id="hudCoords">坐标：x=–　y=–（λ）</span>
+        <div class="tool-tip">滚轮缩放 · 拖空白平移 · 点空白放置 · 拖阵元改间距</div>
+      </div>
+
+      <div class="stage-wrap" id="stageWrap">
+        <div id="stage"></div>
+        <div class="hud hud-tl">相控阵面板 · 单位 λ</div>
+        <div class="hud hud-tr">左键拖动阵元 / 空白处平移</div>
+        <div class="warn-banner" id="warnBanner" hidden></div>
+      </div>
+
+      <div class="sequence-bar">
+        <div class="seq-row">
+          <div class="seq-controls">
+            <button class="tool-btn" id="btnPrev">‹ 上一步</button>
+            <button class="tool-btn primary" id="btnPlay">▶ 自动演示</button>
+            <button class="tool-btn" id="btnNext">下一步 ›</button>
+            <button class="tool-btn ghost" id="btnReplay" title="从第 0 步重新播放">↺ 重播</button>
+          </div>
+          <div class="seq-dots" id="seqDots" role="tablist" aria-label="演示步骤"></div>
+        </div>
+        <div class="seq-title" id="seqTitle">正在初始化…</div>
+        <p class="seq-caption" id="seqCaption"></p>
+      </div>
+    </section>
+
+    <!-- 右：方向图 + 控制 + 行监测 -->
+    <aside class="side">
+      <section class="card chart-card">
+        <div class="card-head">
+          <h2>实时方向图 <span class="sub">方位切面 θ ∈ [−90°, 90°]</span></h2>
+          <div class="seg" id="taperSeg" role="group" aria-label="幅度加权">
+            <button type="button" data-taper="uniform" class="active">均匀</button>
+            <button type="button" data-taper="hamming">汉明窗</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="patternCanvas"></canvas>
+        </div>
+        <div class="readout-grid">
+          <div class="ro"><span class="ro-k"><i class="dot main"></i>主瓣指向</span><strong id="roMain">—</strong></div>
+          <div class="ro"><span class="ro-k"><i class="dot grating"></i>栅瓣/强峰</span><strong id="roGrating">0</strong></div>
+          <div class="ro"><span class="ro-k">阵元数 N</span><strong id="roN">0</strong></div>
+          <div class="ro"><span class="ro-k">最大行距 dmax</span><strong id="roDmax">—</strong></div>
+          <div class="ro"><span class="ro-k">超限行数</span><strong id="roOver">0</strong></div>
+        </div>
+      </section>
+
+      <section class="card control-card">
+        <div class="card-head"><h2>波束相位控制</h2></div>
+
+        <div class="ctrl-block">
+          <div class="ctrl-row">
+            <label for="scanSlider">全局扫描角 θ₀ <span class="formula">φᵢ = −2π(xᵢ/λ)sinθ₀</span></label>
+            <output class="val-badge" id="scanVal">0°</output>
+          </div>
+          <input type="range" id="scanSlider" min="-80" max="80" step="1" value="0">
+          <div class="quick-row">
+            <button type="button" data-scan="-30">−30°</button>
+            <button type="button" data-scan="0">0° 正侧</button>
+            <button type="button" data-scan="30">+30°</button>
+            <button type="button" data-scan="60">+60°</button>
+          </div>
+        </div>
+
+        <div class="inspector">
+          <div class="inspector-head">
+            <h3>选中阵元 · 独立相位 Δφ</h3>
+            <span class="sel-id" id="selId">未选择</span>
+          </div>
+          <p class="hint" id="selEmptyHint">点击左侧面板中的任意阵元，即可单独修改它的相位，方向图会立即偏转 / 畸变，面板上阵元旁的紫色相位针也会转动。</p>
+          <div id="selBody" hidden>
+            <div class="sel-coords" id="selCoords"></div>
+            <div class="ctrl-row">
+              <label for="phaseSlider">该阵元附加相位 Δφ</label>
+              <output class="val-badge violet" id="phaseVal">0°</output>
+            </div>
+            <input type="range" id="phaseSlider" min="-180" max="180" step="1" value="0">
+            <div class="quick-row">
+              <button type="button" data-phase="-90">−90°</button>
+              <button type="button" data-phase="0">相位归零</button>
+              <button type="button" data-phase="90">+90°</button>
+              <button type="button" id="btnDeleteEl" class="danger">删除阵元</button>
+            </div>
+            <p class="hint small">快捷键：←/→/↑/↓ 按 0.05λ 微移 · Delete 删除 · Esc 取消选择</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card rows-card">
+        <div class="card-head"><h2>行间距监测 <span class="sub">阈值 d &gt; 0.50λ（扫描时栅瓣风险）</span></h2></div>
+        <div class="row-list" id="rowList"></div>
+      </section>
+    </aside>
+  </main>
+</div>
+
+<script src="vendor/pixi.min.js"></script>
+<script src="vendor/viewport.min.js"></script>
+<script src="js/physics.js"></script>
+<script src="js/chart.js"></script>
+<script src="js/panel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
