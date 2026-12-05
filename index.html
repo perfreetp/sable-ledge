@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>海底地形建模 · 多波束测深</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1117; }
+    body { font: 13px/1.5 "Segoe UI", "Microsoft YaHei", system-ui, sans-serif; color: #cfd8e3; }
+    #app { display: grid; grid-template-columns: 320px 1fr; grid-template-rows: 44px 1fr 26px; height: 100vh; }
+    header { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; padding: 0 14px;
+             background: #161b22; border-bottom: 1px solid #2d333b; }
+    header h1 { font-size: 14px; margin: 0; color: #7fd4ff; font-weight: 600; }
+    header .sub { color: #8b98a5; font-size: 12px; }
+    aside { overflow-y: auto; background: #11161d; border-right: 1px solid #2d333b; padding: 10px; }
+    aside > * { display: block; margin-bottom: 10px; background: #161b22; border: 1px solid #262d36;
+                border-radius: 6px; padding: 10px 12px; }
+    main { position: relative; min-width: 0; }
+    #view { width: 100%; height: 100%; display: block; outline: none; touch-action: none; }
+    #status { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 0 14px;
+              background: #161b22; border-top: 1px solid #2d333b; font-size: 12px; color: #9fb0c0; }
+    #status .mode { color: #ffd479; }
+    #status .ok { color: #7ee2a8; }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>海底地形建模系统</h1>
+      <span class="sub">调查区边界 → 水深/等深线导入 → 自适应内插 → 光滑/偏差 → 冲突取舍 → 裁切封口 → 沉积层 → 交付导出</span>
+    </header>
+    <aside>
+      <boundary-panel></boundary-panel>
+      <data-panel></data-panel>
+      <mesh-panel></mesh-panel>
+      <conflict-panel></conflict-panel>
+      <clip-panel></clip-panel>
+      <sediment-panel></sediment-panel>
+      <export-panel></export-panel>
+    </aside>
+    <main><canvas id="view"></canvas></main>
+    <footer id="status">
+      <span>模式:<span class="mode" id="st-mode">浏览</span></span>
+      <span id="st-msg">先圈定调查区边界(或载入示例边界),再导入水深数据。</span>
+      <span style="margin-left:auto" id="st-mesh"></span>
+    </footer>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
