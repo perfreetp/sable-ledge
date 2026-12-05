@@ -1,0 +1,15 @@
+{
+  "name": "anesthesia-followup-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "术后麻醉复苏随访门户 - 本地模拟接口服务(零外部依赖,node:sqlite)",
+  "scripts": {
+    "start": "node src/index.js",
+    "reset": "node src/reset.js",
+    "seed": "node src/seed.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}
