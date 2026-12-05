@@ -1,0 +1,36 @@
+
+  VITE v5.4.11  ready in 496 ms
+
+  ➜  Local:   http://127.0.0.1:5180/
+  ➜  press h + enter to show help
+04:39:59 [vite] changed tsconfig file detected: D:\ccfb\runs\46894\workspace\tsconfig.json - Clearing cache and forcing full-reload to ensure TypeScript is compiled with updated config values.
+04:39:59 [vite] hmr update /src/store/UsersContext.tsx, /src/store/ReviewContext.tsx, /src/pages/CaseListPage.tsx, /src/components/AppShell.tsx, /src/pages/FlowPage.tsx, /src/components/UploadVersionModal.tsx, /src/components/CalibratePeakModal.tsx
+04:39:59 [vite] hmr update /src/components/AppShell.tsx
+04:39:59 [vite] hmr update /src/components/AuditTimeline.tsx
+04:39:59 [vite] hmr update /src/components/CalibratePeakModal.tsx
+04:39:59 [vite] hmr update /src/components/PeakCompare.tsx
+04:39:59 [vite] hmr update /src/components/ReviewHeader.tsx
+04:39:59 [vite] hmr update /src/components/SignaturePad.tsx
+04:39:59 [vite] hmr update /src/components/SpectrumChart.tsx
+04:39:59 [vite] hmr update /src/components/UploadVersionModal.tsx
+04:39:59 [vite] hmr update /src/pages/CaseListPage.tsx
+04:39:59 [vite] hmr update /src/pages/FlowPage.tsx
+04:39:59 [vite] hmr update /src/pages/PeaksPage.tsx
+04:39:59 [vite] hmr update /src/pages/SettingsPage.tsx
+04:39:59 [vite] hmr update /src/pages/SpectrumPage.tsx
+04:39:59 [vite] page reload index.html
+04:39:59 [vite] hmr update /src/App.tsx
+04:39:59 [vite] hmr update /src/store/ReviewContext.tsx
+04:39:59 [vite] page reload src/main.tsx
+04:39:59 [vite] hmr update /src/store/ReviewContext.tsx
+04:39:59 [vite] hmr update /src/store/UsersContext.tsx
+04:39:59 [vite] hmr update /src/styles/app.css
+04:39:59 [vite] hmr update /src/styles/theme.css
+04:39:59 [vite] page reload src/theme/palettes.ts
+04:39:59 [vite] page reload src/utils/align.ts
+04:39:59 [vite] page reload src/utils/format.ts
+04:39:59 [vite] vite.config.ts changed, restarting server...
+04:39:59 [vite] server restarted.
+
+  ➜  Local:   http://localhost:5180/
+  ➜  Network: use --host to expose
