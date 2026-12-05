@@ -1,0 +1,26 @@
+{
+  "name": "yunzhou-transit-atlas",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "云州市公交地铁线网一张图 — SolidJS + MapLibre GL JS",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4173",
+    "typecheck": "tsc --noEmit",
+    "gen:glyphs": "node scripts/fetch-glyphs.mjs",
+    "smoke": "node scripts/smoke.mjs"
+  },
+  "dependencies": {
+    "@solidjs/router": "0.15.4",
+    "maplibre-gl": "5.24.1",
+    "solid-js": "1.9.20"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.43.1",
+    "typescript": "5.9.3",
+    "vite": "7.3.8",
+    "vite-plugin-solid": "2.11.17"
+  }
+}

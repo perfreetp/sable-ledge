@@ -16,3 +16,8 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 本项目构建与验证产物
+dist/
+scripts/.gen-check.mjs
+scripts/shots/
