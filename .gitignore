@@ -16,3 +16,10 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+
+# 前端构建与本地验证产物
+dist/
+*.log
+.smoke/
+.vite/
+*.local

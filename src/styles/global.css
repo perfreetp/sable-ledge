@@ -1,0 +1,221 @@
+:root {
+  --yc-bg: #f2f5f1;
+  --yc-panel: #ffffff;
+  --yc-primary: #2e7d4f;
+  --yc-primary-dark: #1f5c38;
+  --yc-primary-soft: #e6f2ea;
+  --yc-accent: #c8a24a;
+  --yc-text: #1f2a24;
+  --yc-text-2: #5b6b60;
+  --yc-border: #dce4dd;
+  --yc-danger: #d64545;
+  --yc-danger-soft: #fdecec;
+  --yc-warning: #b97a12;
+  --yc-warning-soft: #fdf3e0;
+  --yc-info: #3b6ea5;
+  --yc-info-soft: #eaf2fb;
+  --yc-frozen-bg: #f7faf7;
+  --yc-row-hover: #eef6f0;
+  --yc-select: rgba(46, 125, 79, 0.14);
+  --yc-select-border: #2e7d4f;
+  --yc-header-bg: #eef3ee;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: var(--yc-bg);
+  color: var(--yc-text);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Element Plus 主题色覆盖为油茶绿 */
+:root {
+  --el-color-primary: #2e7d4f;
+  --el-color-primary-light-3: #6aa683;
+  --el-color-primary-light-5: #97c0a8;
+  --el-color-primary-light-7: #c4dccf;
+  --el-color-primary-light-8: #d9e9e0;
+  --el-color-primary-light-9: #e6f2ea;
+  --el-color-primary-dark-2: #1f5c38;
+  --el-border-radius-base: 6px;
+  --el-font-size-base: 13px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c3cfc6;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a6b6aa;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.page {
+  padding: 14px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 0;
+}
+
+.page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.page-sub {
+  color: var(--yc-text-2);
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+.panel {
+  background: var(--yc-panel);
+  border: 1px solid var(--yc-border);
+  border-radius: 10px;
+  box-shadow: 0 1px 2px rgba(31, 42, 36, 0.04);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.toolbar .spacer {
+  flex: 1;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 150px;
+  background: var(--yc-panel);
+  border: 1px solid var(--yc-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.stat-card .stat-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 21px;
+  flex: none;
+}
+
+.stat-card .stat-value {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-card .stat-label {
+  color: var(--yc-text-2);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.mono {
+  font-variant-numeric: tabular-nums;
+  font-family: 'Segoe UI', 'Consolas', monospace;
+}
+
+.text-danger {
+  color: var(--yc-danger);
+}
+.text-warning {
+  color: var(--yc-warning);
+}
+.text-muted {
+  color: var(--yc-text-2);
+}
+.text-primary {
+  color: var(--yc-primary);
+}
+
+.cell-err-text {
+  color: var(--yc-danger);
+  font-weight: 600;
+}
+
+/* 通用小标签 */
+.tag-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.tag-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* 弹窗内明细表格 */
+.detail-grid .el-table {
+  font-size: 12.5px;
+}
+
+/* 隐藏数字输入箭头 */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+
+@media (max-width: 900px) {
+  .stat-card {
+    min-width: 120px;
+    padding: 10px 12px;
+  }
+  .stat-card .stat-value {
+    font-size: 18px;
+  }
+}
