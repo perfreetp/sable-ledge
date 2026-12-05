@@ -1,0 +1,24 @@
+{
+  "name": "submerged-plant-patch-design",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "根据断面地形与设计水位程序化生成沉水植物斑块分布（SolidJS + Paper.js）",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "selftest": "esbuild scripts/selftest.ts --bundle --platform=node --format=esm --outfile=scripts/.selftest.mjs && node scripts/.selftest.mjs",
+    "e2e": "node verify/e2e.mjs"
+  },
+  "dependencies": {
+    "paper": "^0.12.18",
+    "solid-js": "^1.9.5"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.0.0",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vite-plugin-solid": "^2.11.6"
+  }
+}

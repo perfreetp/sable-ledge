@@ -16,3 +16,7 @@ node_modules/
 __pycache__/
 .venv/
 venv/
+dist/
+verify/chrome-profile*/
+scripts/.selftest.mjs
+*.log
