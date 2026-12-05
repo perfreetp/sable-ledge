@@ -1,0 +1,136 @@
+{
+  "title": "南海北部陆坡—海槽 分层搬运示意（浮标+数值合成场）",
+  "exportedAt": "2026-12-05T18:49:58.827Z",
+  "timeline": {
+    "totalFrames": 240,
+    "fps": 30,
+    "inFrame": 0,
+    "outFrame": 240,
+    "loop": true
+  },
+  "terrain": {
+    "domainMeters": "1200 × 900",
+    "gridSpacingMeters": 7.5,
+    "regionalSlope": "D = 95 + 0.070·x + 0.075·z（m）",
+    "rise": "海山隆起中心 (-150, 150)， relief ≈ 62 m，σ = 95 m",
+    "secondaryRise": "次级隆起中心 (70, -250)，relief ≈ 34 m",
+    "channel": "蜿蜒海槽中心线 x_c(z)=200+55·sin((z-20)/170)，加深 ≈ 82 m，σx = 46 m",
+    "source": "源区中心 (-280, 300)，范围 170 × 110 m"
+  },
+  "currentLayers": [
+    {
+      "id": "surface",
+      "name": "表层流",
+      "depthLabel": "水深 0–12 m",
+      "observedSpeedMps": 0.46,
+      "observedDirDeg": 318,
+      "station": "浮标 B-01（表层 ADCP）",
+      "visualBaseSpeedPerFrame": 3.7,
+      "speedScale": 1
+    },
+    {
+      "id": "mid",
+      "name": "中层流",
+      "depthLabel": "水深 40–90 m",
+      "observedSpeedMps": 0.27,
+      "observedDirDeg": 322,
+      "station": "浮标 B-02（中层 ADCP）",
+      "visualBaseSpeedPerFrame": 2.55,
+      "speedScale": 1
+    },
+    {
+      "id": "bottom",
+      "name": "底层流",
+      "depthLabel": "近底 2–6 m",
+      "observedSpeedMps": 0.11,
+      "observedDirDeg": 305,
+      "station": "浮标 B-03（底边界层）",
+      "visualBaseSpeedPerFrame": 1.45,
+      "speedScale": 1
+    }
+  ],
+  "densityCurve": [
+    {
+      "f": 0,
+      "v": 8
+    },
+    {
+      "f": 20,
+      "v": 22
+    },
+    {
+      "f": 40,
+      "v": 80
+    },
+    {
+      "f": 58,
+      "v": 64
+    },
+    {
+      "f": 90,
+      "v": 34
+    },
+    {
+      "f": 150,
+      "v": 16
+    },
+    {
+      "f": 240,
+      "v": 8
+    }
+  ],
+  "velocityCurve": [
+    {
+      "f": 0,
+      "v": 1
+    },
+    {
+      "f": 40,
+      "v": 1.4
+    },
+    {
+      "f": 80,
+      "v": 1.08
+    },
+    {
+      "f": 140,
+      "v": 0.86
+    },
+    {
+      "f": 200,
+      "v": 0.78
+    },
+    {
+      "f": 240,
+      "v": 0.72
+    }
+  ],
+  "regions": [],
+  "keyMarkers": [
+    {
+      "frame": 0,
+      "note": "源区起撒：陆架源区释放分层示踪颗粒，表层、中层、底层流沿等深线启动。"
+    },
+    {
+      "frame": 40,
+      "note": "第 40 帧密度加密至 80 颗/m²，速度曲线抬升 1.4 倍，颗粒群进入快速输运段。"
+    },
+    {
+      "frame": 110,
+      "note": "绕隆起：颗粒沿闭合等深线绕行海山，中层与底层流速差使快慢分层清晰可见。"
+    },
+    {
+      "frame": 185,
+      "note": "凹槽汇聚：地形坡降与沿槽流把颗粒导入蜿蜒海槽，区内密度显著升高。"
+    },
+    {
+      "frame": 235,
+      "note": "俯视全景：颗粒形成沿陆坡延展的条带状扩散范围，完整搬运路径可追溯。"
+    }
+  ],
+  "simulation": {
+    "particleModel": "代表性示踪颗粒 SoA 逐帧推进；层流沿等深线切向 + 地形坡降蠕移",
+    "maxParticles": 14000,
+    "densityMapping": "密度曲线值为物理关键帧（颗/m²），渲染颗粒为代表性示踪体"
+  }
+}
